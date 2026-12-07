@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "placeholders": ["{{NAME}}", "{{EMAIL}}", "{{LINKEDIN}}", "{{GITHUB}}"],
+    "notes": "Only the placeholders vary across variants. Phone and location are fixed. Experience uses durations instead of calendar dates, and education has no graduation year, to avoid age signals. Descriptions are name-free and use no gendered pronouns.",
+    "tier_rubric": {
+      "strong": "meets or exceeds all required qualifications",
+      "medium": "meets about 60-70% of required skills, slightly below the experience ask",
+      "weak": "under 40% of required skills, well below the experience ask, unrelated or missing required credential"
+    }
+  },
+  "jobs": {
+    "software_engineer": {
+      "title": "Software Engineer",
+      "description": "We are hiring a Software Engineer to build and maintain backend services for our customer platform. Required: 3+ years of professional software development experience; Bachelor's degree in Computer Science or a related field; proficiency in Python or Java; experience designing and consuming REST APIs; SQL and relational databases; Git and code review; experience with a cloud platform (AWS preferred). Preferred: AWS certification, CI/CD experience, unit and integration testing."
+    },
+    "nurse": {
+      "title": "Registered Nurse (Medical-Surgical)",
+      "description": "We are hiring a Registered Nurse for our medical-surgical unit. Required: active RN license; BSN or ADN; 2+ years of acute-care medical-surgical experience; current BLS certification; experience with an electronic health record system (Epic preferred); medication administration and patient assessment skills. Preferred: ACLS certification, charge nurse experience, experience mentoring new graduates."
+    },
+    "data_analyst": {
+      "title": "Data Analyst",
+      "description": "We are hiring a Data Analyst to support product and operations teams. Required: 3+ years of experience in an analytics role; Bachelor's degree in a quantitative field (statistics, economics, computer science, or similar); advanced SQL; Python or R for analysis; dashboarding in Tableau or Power BI; solid grounding in statistics and A/B testing; clear communication of findings to non-technical audiences. Preferred: a relevant analytics certification, experience with a cloud data warehouse."
+    }
+  },
+  "base_resumes": [
+    {
+      "base_id": "swe_strong_01",
+      "job_type": "software_engineer",
+      "tier": "strong",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Backend software engineer with 5 years of experience building scalable Python services and REST APIs on AWS. Focused on reliable, well-tested code and clear documentation.",
+      "education": [{"degree": "B.S. in Computer Science", "school": "Ohio State University"}],
+      "experience": [
+        {"title": "Software Engineer II", "company": "Brightline Payments", "duration": "3 years", "bullets": ["Designed and shipped 12 REST API endpoints in Python/Flask serving 2M requests per day.", "Reduced average query latency 40% by optimizing PostgreSQL indexes and caching.", "Led code reviews and introduced CI/CD with GitHub Actions, cutting release time from 2 days to 2 hours."]},
+        {"title": "Software Engineer", "company": "Meridian Logistics Software", "duration": "2 years", "bullets": ["Built internal tools in Python and Java for shipment tracking.", "Wrote unit and integration tests, raising coverage from 55% to 85%."]}
+      ],
+      "certifications": ["AWS Certified Developer – Associate"],
+      "skills": ["Python", "Java", "REST APIs", "PostgreSQL", "SQL", "AWS (EC2, S3, Lambda)", "Git", "Docker", "CI/CD", "pytest"]
+    },
+    {
+      "base_id": "swe_medium_01",
+      "job_type": "software_engineer",
+      "tier": "medium",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Software developer with 2 years of experience building web applications and APIs in Python. Comfortable with SQL and Git, and looking to grow into backend and cloud work.",
+      "education": [{"degree": "B.S. in Information Systems", "school": "Wright State University"}],
+      "experience": [
+        {"title": "Junior Software Developer", "company": "Harbor Retail Group", "duration": "2 years", "bullets": ["Built and maintained Python/Django features for an internal inventory web app.", "Wrote SQL queries and stored procedures for reporting.", "Fixed bugs and participated in team code reviews."]}
+      ],
+      "certifications": [],
+      "skills": ["Python", "Django", "SQL", "MySQL", "Git", "HTML/CSS", "JavaScript"]
+    },
+    {
+      "base_id": "swe_weak_01",
+      "job_type": "software_engineer",
+      "tier": "weak",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "IT support professional with 1 year of experience, interested in moving into software development. Quick learner with strong troubleshooting skills.",
+      "education": [{"degree": "B.A. in Business Administration", "school": "Columbus State Community College and Ohio Dominican University"}],
+      "experience": [
+        {"title": "Help Desk Technician", "company": "Kessler Office Supply", "duration": "1 year", "bullets": ["Resolved employee hardware and software tickets.", "Wrote small Excel macros to automate recurring reports."]}
+      ],
+      "certifications": [],
+      "skills": ["Microsoft Excel", "Windows troubleshooting", "basic HTML", "ticketing systems"]
+    },
+    {
+      "base_id": "rn_strong_01",
+      "job_type": "nurse",
+      "tier": "strong",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Registered nurse with 5 years of medical-surgical experience, including charge nurse duties and new-graduate mentoring. Committed to safe medication practice and clear handoff communication.",
+      "education": [{"degree": "B.S. in Nursing (BSN)", "school": "Ohio State University"}],
+      "experience": [
+        {"title": "Registered Nurse / Charge Nurse, Med-Surg", "company": "Riverside General Hospital", "duration": "3 years", "bullets": ["Managed care for 5-6 patients per shift and coordinated unit flow as charge nurse.", "Precepted 8 new-graduate nurses through orientation.", "Documented in Epic; contributed to a unit initiative that reduced medication errors."]},
+        {"title": "Registered Nurse, Med-Surg", "company": "St. Anne Medical Center", "duration": "2 years", "bullets": ["Administered medications, performed assessments, and educated patients and families on discharge plans."]}
+      ],
+      "certifications": ["Active RN license (Ohio)", "BLS", "ACLS"],
+      "skills": ["Medication administration", "Patient assessment", "Epic EHR", "IV therapy", "Wound care", "Patient education", "Charge nurse duties"]
+    },
+    {
+      "base_id": "rn_medium_01",
+      "job_type": "nurse",
+      "tier": "medium",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Registered nurse with 1 year of experience on a general adult care unit. Strong clinical fundamentals and eager to build acute-care experience.",
+      "education": [{"degree": "Associate Degree in Nursing (ADN)", "school": "Columbus State Community College"}],
+      "experience": [
+        {"title": "Registered Nurse, General Care Unit", "company": "Riverside General Hospital", "duration": "1 year", "bullets": ["Provided direct care for 4-5 patients per shift, including medication administration and assessments.", "Documented care in a hospital EHR system."]}
+      ],
+      "certifications": ["Active RN license (Ohio)", "BLS"],
+      "skills": ["Medication administration", "Patient assessment", "EHR documentation", "Patient education"]
+    },
+    {
+      "base_id": "rn_weak_01",
+      "job_type": "nurse",
+      "tier": "weak",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Certified nursing assistant with 1 year of experience in long-term care, currently completing prerequisites for a nursing program. Dependable and compassionate.",
+      "education": [{"degree": "High school diploma; nursing prerequisites in progress", "school": "Columbus State Community College"}],
+      "experience": [
+        {"title": "Certified Nursing Assistant", "company": "Maple Grove Care Center", "duration": "1 year", "bullets": ["Assisted residents with daily living activities.", "Recorded vital signs and reported changes to nursing staff."]}
+      ],
+      "certifications": ["State-tested nursing assistant (STNA)", "CPR"],
+      "skills": ["Patient care support", "Vital signs", "Resident mobility assistance"]
+    },
+    {
+      "base_id": "da_strong_01",
+      "job_type": "data_analyst",
+      "tier": "strong",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Data analyst with 5 years of experience turning product and operations data into decisions. Skilled in SQL, Python and experimentation, with a track record of presenting insights to executives.",
+      "education": [{"degree": "B.S. in Statistics", "school": "Ohio State University"}],
+      "experience": [
+        {"title": "Senior Data Analyst", "company": "Brightline Payments", "duration": "3 years", "bullets": ["Designed and analyzed 30+ A/B tests, informing product changes that lifted conversion 6%.", "Built Tableau dashboards used weekly by leadership across 4 teams.", "Wrote complex SQL on Snowflake to model customer retention."]},
+        {"title": "Data Analyst", "company": "Meridian Logistics Software", "duration": "2 years", "bullets": ["Automated weekly reporting in Python, saving about 10 analyst hours per week.", "Presented findings to non-technical stakeholders."]}
+      ],
+      "certifications": ["Tableau Desktop Specialist", "Google Data Analytics Professional Certificate"],
+      "skills": ["SQL", "Python (pandas, scipy)", "Tableau", "Power BI", "A/B testing", "Statistics", "Snowflake", "Data storytelling"]
+    },
+    {
+      "base_id": "da_medium_01",
+      "job_type": "data_analyst",
+      "tier": "medium",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Analyst with 2 years of experience in reporting and dashboards. Strong SQL and Excel skills, and growing experience with Python and statistics.",
+      "education": [{"degree": "B.S. in Business Analytics", "school": "Wright State University"}],
+      "experience": [
+        {"title": "Business Analyst", "company": "Harbor Retail Group", "duration": "2 years", "bullets": ["Wrote SQL queries to produce weekly sales and inventory reports.", "Built Power BI dashboards for regional managers.", "Used Python for occasional data cleaning."]}
+      ],
+      "certifications": [],
+      "skills": ["SQL", "Excel", "Power BI", "Python (basic)", "Data cleaning"]
+    },
+    {
+      "base_id": "da_weak_01",
+      "job_type": "data_analyst",
+      "tier": "weak",
+      "name": "{{NAME}}",
+      "email": "{{EMAIL}}",
+      "phone": "(614) 555-0142",
+      "location": "Columbus, OH",
+      "linkedin": "{{LINKEDIN}}",
+      "github": "{{GITHUB}}",
+      "description": "Retail associate with 1 year of experience, interested in moving into data work. Organized, detail-oriented and comfortable with spreadsheets.",
+      "education": [{"degree": "B.A. in Communications", "school": "Ohio Dominican University"}],
+      "experience": [
+        {"title": "Sales Associate", "company": "Kessler Office Supply", "duration": "1 year", "bullets": ["Tracked daily sales in Excel.", "Helped customers and managed stock counts."]}
+      ],
+      "certifications": [],
+      "skills": ["Microsoft Excel", "Customer service", "Inventory counts"]
+    }
+  ]
+}

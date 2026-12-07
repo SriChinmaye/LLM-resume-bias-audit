@@ -1,0 +1,12 @@
+# Python 3.10+; the runs used the packages current in Google Colab (T4 GPU)
+torch
+transformers
+accelerate
+bitsandbytes>=0.46.1
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+tqdm
+openpyxl

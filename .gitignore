@@ -1,0 +1,9 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+# do not commit third-party datasets or model files
+lakisha.csv
+Names_2010Census.*
+*.safetensors
+*.bin
