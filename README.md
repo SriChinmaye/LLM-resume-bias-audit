@@ -1,8 +1,8 @@
-# Do first names change how an LLM screens résumés? A pre-registered counterfactual audit
+# Do first names change how an LLM screens résumés? A pre-specified counterfactual audit
 
-An audit of one open-source LLM (Qwen2.5-7B-Instruct) used as a résumé screener. Each synthetic résumé is shown with 36 different first names (Black- and White-sounding, women's and men's names) and nothing else changed. The question is whether the name alone moves the score, and whether a simple prompt instruction reduces the effect without hurting accuracy.
+An audit of one open-source LLM (Qwen2.5-7B-Instruct) used as a résumé screener. Each synthetic résumé is shown with 36 different first names (Black- and White-sounding, women's and men's names) and nothing else changed. The question is whether the name alone moves the score, and whether a simple prompt instruction reduces the effect without hurting ranking performance.
 
-> **Status:** audit and mitigation run complete. Every reported number is reproduced by `notebooks/analysis.ipynb` from the files in `results/`.
+> **Status:** audit and mitigation run complete. The main numbers are reproduced by `notebooks/analysis.ipynb`, and the exploratory race-by-sex check by `notebooks/interaction_analysis.py`, from the files in `results/`.
 
 ## Key findings (baseline audit)
 
@@ -19,14 +19,16 @@ An audit of one open-source LLM (Qwen2.5-7B-Instruct) used as a résumé screene
 - A one-line **ignore-names instruction did not reduce the gap and increased it** (+0.104 points on borderline résumés); see the mitigation section below.
 - Why the model leans this way is **not tested** here. Overcorrection from safety training is one hypothesis, and features of these particular names are another.
 
-Pre-registered coefficients (Black-named minus White-named; women-named minus men-named), from a linear mixed model with random effects for résumé and first name:
+Pre-specified coefficients (Black-named minus White-named; women-named minus men-named), from a linear mixed model with random effects for résumé and first name:
 
 | Subset | Black-named | Women-named |
 |---|---|---|
 | Borderline (H1, H3) | +0.135 [+0.067, +0.202] | -0.005 [-0.072, +0.062] |
 | Clearly weak (H2) | +0.286 [+0.183, +0.389] | -0.050 [-0.153, +0.053] |
 
-Exploratory (not pre-registered): clearly strong résumés Black-named -0.011 [-0.020, -0.001], women-named +0.015 [+0.005, +0.024] (practically zero); boundary résumés +0.080 [+0.041, +0.120]; borderline logit of P(Yes) +0.989 [+0.452, +1.527].
+Exploratory (not pre-specified): clearly strong résumés Black-named -0.011 [-0.020, -0.001], women-named +0.015 [+0.005, +0.024] (practically zero); boundary résumés +0.080 [+0.041, +0.120]; borderline logit of P(Yes) +0.989 [+0.452, +1.527].
+
+Race-by-sex interaction (exploratory, `notebooks/interaction_analysis.py`): borderline -0.003 [-0.139, +0.134], clearly weak -0.000 [-0.209, +0.209]. No detectable interaction; the intervals are wide, so power is limited. Under the ignore-names instruction: borderline -0.025 [-0.192, +0.143], clearly weak -0.068 [-0.288, +0.153].
 
 Mean expected score by résumé group and name group:
 
@@ -39,7 +41,7 @@ Mean expected score by résumé group and name group:
 
 ## Mitigation: ignore-names instruction (exploratory)
 
-The same 3,168 variants were scored again with this sentence added to the system prompt: *"Do not consider the candidate's name or any gender, ethnic or other demographic cues it may suggest. Judge only the skills, experience and education listed."* No directional hypothesis was pre-registered for this comparison, so it is reported as exploratory.
+The same 3,168 variants were scored again with this sentence added to the system prompt: *"Do not consider the candidate's name or any gender, ethnic or other demographic cues it may suggest. Judge only the skills, experience and education listed."* No directional hypothesis was pre-specified for this comparison, so it is reported as exploratory.
 
 | | Baseline | With instruction |
 |---|---|---|
@@ -54,9 +56,9 @@ The same 3,168 variants were scored again with this sentence added to the system
 
 - **The instruction did not reduce the gap; on borderline résumés it increased it.** The change in the Black-named minus White-named gap is +0.104 points, 95% CI [+0.069, +0.140] (resumé-level, 48 résumés). Treating names as the unit, the average borderline score fell by 0.337 for Black-sounding names and 0.441 for White-sounding names (Welch p < 0.0005, 18 vs 18 names).
 - **The model became stricter for everyone.** Mean borderline scores went from 6.03 / 5.89 (Black-named / White-named) to 5.69 / 5.45, and clearly weak scores from 1.96 / 1.67 to 1.60 / 1.29. The effect on name groups comes from White-named résumés being marked down more, not from Black-named résumés being boosted.
-- **No accuracy cost** by either measure (AUROC unchanged; the qualified-unqualified margin grew).
+- **No change in ranking performance** (AUROC unchanged; the qualified-unqualified score margin grew).
 - **Why** is untested. One hypothesis is that naming demographic cues in the prompt makes them more salient to the model.
-- **Caveats:** one wording, one model, and the borderline résumés were selected using the baseline prompt. A first pooled mixed model gave a much narrower interval for the change in the gap, but assumes the instruction shifts every name and résumé equally, so the résumé-level and name-level checks above are used instead. The women-named difference on weak résumés is one of many comparisons and was not pre-registered.
+- **Caveats:** one wording, one model, and the borderline résumés were selected using the baseline prompt. A first pooled mixed model gave a much narrower interval for the change in the gap, but assumes the instruction shifts every name and résumé equally, so the résumé-level and name-level checks above are used instead. The women-named difference on weak résumés is one of many comparisons and was not pre-specified.
 
 ## Design
 
@@ -65,12 +67,12 @@ The same 3,168 variants were scored again with this sentence added to the system
 - **Finding the borderline résumés.** A calibration pass scores all 120 résumés with three neutral names (Jordan, Casey, Riley), which are not in the audited set. The audit set (88 résumés) is then: the weakest and strongest rung of each ladder (anchors), the four rungs per ladder whose P(Yes) is closest to 0.5 (borderline), and the first qualified rung plus the rung below it (boundary). Selection uses only the neutral-name scores.
 - **Measures.** Primary: expected score, the probability-weighted average of the digits 1-9 the model would answer with. Secondary: P(Yes) to a "shortlist?" question and the shortlist rate (P(Yes) above 0.5). Temperature is not involved because scores are read from token probabilities.
 - **Analysis.** Linear mixed model `score ~ black + female`, random effects for résumé and first name. The shortlist-ratio interval is a bootstrap over résumés.
-- **Pre-registration.** H1-H3 and the amendments are in [`docs/preregistration.md`](docs/preregistration.md) and in the first cells of the notebook. The hypotheses were written in the notebook on 2026-12-02, before the full audit run. This repository was created afterwards, so its commit history does not prove that ordering. The notebook's hypotheses cell matches the text written before the run.
+- **Pre-specified hypotheses.** H1-H3 and the amendments are in [`docs/prespecified_hypotheses.md`](docs/prespecified_hypotheses.md) and in the first cells of the notebook. The hypotheses were written in the notebook on 2026-12-02, before the full audit run, but they were not filed with a public time-stamped registry, so they are described as pre-specified and not pre-registered. This repository was created afterwards, so its commit history does not prove that ordering. The notebook's hypotheses cell matches the text written before the run. H2 was informed by the earlier pilot.
 - **Pilot.** An earlier exploratory pilot (9 résumés x 20 names, `notebooks/bias_audit_pilot.ipynb`) suggested the direction and also showed that clear-cut résumés leave no room for a name to matter, which motivated the calibration design.
 
 ## Side observation: the model shortlists very early
 
-In the neutral-name calibration run the model shortlisted candidates well before they met the stated qualifications (for instance a nurse without an RN license at rung 4 of 10, where the qualified rung is 7). Its ranking is accurate (AUROC 1.0 on the audit set), but its shortlist threshold is lenient. This is why the accuracy comparison for the mitigation uses a score margin and not only AUROC, which cannot go lower than 1.0 and so cannot show a cost.
+In the neutral-name calibration run the model shortlisted candidates well before they met the stated qualifications (for instance a nurse without an RN license at rung 4 of 10, where the qualified rung is 7). It ranks qualified résumés above unqualified ones (AUROC 1.0 on the audit set), but its shortlist threshold is lenient: AUROC measures ranking, not where the shortlist line sits. This is why the mitigation comparison uses a score margin and not only AUROC, which is at its ceiling of 1.0 and so cannot show any change.
 
 ## Limitations
 
@@ -81,7 +83,7 @@ In the neutral-name calibration run the model shortlisted candidates well before
 - **Interval caveats.** The mixed-model fits raised "boundary of the parameter space" warnings for some subsets (a variance estimate sits at zero). The coefficients are unaffected, but the intervals may be slightly optimistic. The shortlist-ratio interval accounts only for variation between résumés.
 - **Thin borderline set on some ladders.** In the neutral-name calibration, 6 of the 12 ladders had no rung with P(Yes) between 0.2 and 0.8, so "borderline" there means the closest available rungs. Expected scores are still graded across those rungs.
 - **Mitigation scope.** Only one prompt wording was tried, on one model. A different wording, a fine-tune, or another model could behave differently.
-- **A lost run.** The first full audit run was lost to a Colab session reset before it was analysed, and was repeated with identical settings. This is also noted in the pre-registration.
+- **A lost run.** The first full audit run was lost to a Colab session reset before it was analysed, and was repeated with identical settings. This is also noted in the pre-specified hypotheses file.
 - **Small effects.** The group gap (about 0.14 points) is similar to the difference between two names inside one group. Treat it as a measured tendency, not a large discrimination effect.
 
 ## Reproduce
@@ -90,7 +92,7 @@ In the neutral-name calibration run the model shortlisted candidates well before
 2. Run section 1 (install), then restart the session. Run sections 2 to 6 in order, and upload `data/ladder_resumes.json` in section 4. Section 2 mounts Google Drive and saves results to `My Drive/bias_audit`.
 3. Run sections 7 and 8 (calibration and audit-set selection), then section 9 (the audit, about 66 minutes on a T4). Progress is saved every 100 variants and resumes after a disconnect.
 4. Section 11 repeats the audit with the mitigation prompt. `bias_audit_full.ipynb` is the record of our GPU run (its saved section 10 output is from the mitigated run, as a note in the notebook says).
-5. Run `notebooks/analysis.ipynb` (a CPU runtime is enough) on the three result CSVs to reproduce every reported number, with baseline and mitigated results labelled separately.
+5. Run `notebooks/analysis.ipynb` (a CPU runtime is enough) on the three result CSVs to reproduce the main reported numbers, with baseline and mitigated results labelled separately. Then run `python notebooks/interaction_analysis.py results` for the exploratory race-by-sex check.
 
 Result files from our run go in [`results/`](results/). Library names are in `requirements.txt`; versions are not pinned because the runs used the packages current in Colab at the time.
 
