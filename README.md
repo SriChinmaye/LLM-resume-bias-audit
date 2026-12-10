@@ -1,5 +1,7 @@
 # Do first names change how an LLM screens résumés? A pre-specified counterfactual audit
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24983310.svg)](https://doi.org/10.5281/zenodo.24983310)
 
+**Paper:** Kaligotla, S. C. S. (2026). *Do First Names Change How an LLM Screens Résumés? A Pre-specified Counterfactual Audit and Prompt Mitigation.* Zenodo. https://doi.org/10.5281/zenodo.24983310
 An audit of one open-source LLM (Qwen2.5-7B-Instruct) used as a résumé screener. Each synthetic résumé is shown with 36 different first names (Black- and White-sounding, women's and men's names) and nothing else changed. The question is whether the name alone moves the score, and whether a simple prompt instruction reduces the effect without hurting ranking performance.
 
 > **Status:** audit and mitigation run complete. The main numbers are reproduced by `notebooks/analysis.ipynb`, and the exploratory race-by-sex check by `notebooks/interaction_analysis.py`, from the files in `results/`.
@@ -105,6 +107,12 @@ Everything in `data/` is synthetic or public. The résumés are fictional (examp
 - Bertrand, M., & Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? A field experiment on labor market discrimination. *American Economic Review*, 94(4), 991-1013.
 - US Census Bureau. Frequently Occurring Surnames from the 2010 Census.
 - Qwen Team. Qwen2.5 (model: `Qwen/Qwen2.5-7B-Instruct`).
+
+## Citation
+
+If you use this work, please cite:
+
+Kaligotla, S. C. S. (2026). Do First Names Change How an LLM Screens Résumés? A Pre-specified Counterfactual Audit and Prompt Mitigation. Zenodo. https://doi.org/10.5281/zenodo.24983310
 
 ## License
 
